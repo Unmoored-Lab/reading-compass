@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4efe5" />
+    <title>我的伴读书架 · Reading Compass</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="library-page">
+    <div class="paper-grain"></div>
+    <header class="topbar">
+      <a class="brand" href="/library.html">
+        <span class="brand-mark">读</span>
+        <span><strong>读前地图</strong><small>Reading Compass</small></span>
+      </a>
+      <div class="library-top-actions">
+        <span id="library-count">正在读取书架</span>
+        <button type="button" class="library-connect-button" id="open-weread-connect">连接微信读书</button>
+        <button type="button" id="open-add-book">＋ 添加书籍</button>
+      </div>
+      <div class="save-state"><i></i><span>已保存到本机</span></div>
+    </header>
+
+    <main class="library-main">
+      <section class="library-hero">
+        <span class="eyebrow">MY READING COMPASS</span>
+        <h1>我的伴读书架</h1>
+        <p>每本书都保存自己的阅读地图、对话上下文和讨论沉淀。选择一本书，继续你们之前的讨论。</p>
+      </section>
+      <section class="shelf-toolbar">
+        <label><span>搜索书架</span><input id="shelf-filter" type="search" placeholder="书名或作者……" /></label>
+        <div class="shelf-view-note">微信读书数据与 AI 地图均保存在本机</div>
+      </section>
+      <section class="shelf-grid" id="shelf-grid" aria-live="polite"></section>
+    </main>
+
+    <dialog class="book-dialog" id="add-book-dialog">
+      <form method="dialog" class="book-dialog-shell" id="book-search-form">
+        <button class="dialog-close" type="button" data-close-dialog aria-label="关闭">×</button>
+        <span class="dialog-kicker">ADD A BOOK</span>
+        <h2>从微信读书添加</h2>
+        <p>先搜索并选择准确版本；确认后才会保存到书架并生成初读地图与读后回顾。</p>
+        <div class="book-search-box">
+          <input id="book-search-input" type="search" placeholder="输入书名，例如：置身事内" maxlength="100" />
+          <button type="submit" id="book-search-submit">搜索</button>
+        </div>
+        <p class="dialog-feedback" id="book-search-feedback" role="status"></p>
+        <div class="book-search-results" id="book-search-results"></div>
+      </form>
+    </dialog>
+
+    <dialog class="book-dialog" id="confirm-book-dialog">
+      <form method="dialog" class="book-dialog-shell confirm-book-shell" id="confirm-book-form">
+        <button class="dialog-close" type="button" data-close-dialog aria-label="关闭">×</button>
+        <span class="dialog-kicker">CONFIRM THE EDITION</span>
+        <h2>确认添加这一本？</h2>
+        <div id="confirm-book-preview"></div>
+        <label class="confirm-mode-field"><span>默认打开方式</span><select id="confirm-book-mode"><option value="reading">初读地图</option><option value="reviewing">读后回顾</option></select></label>
+        <p>确认后会读取该版本的简介、目录和微信读书数据，并在后台生成两种阅读地图。通常需要 1—3 分钟。</p>
+        <button class="dialog-primary" type="submit" id="confirm-book-submit">确认并开始生成 <span>→</span></button>
+        <p class="dialog-feedback" id="confirm-book-feedback" role="status"></p>
+      </form>
+    </dialog>
+
+    <dialog class="book-dialog" id="edit-book-dialog">
+      <form method="dialog" class="book-dialog-shell" id="edit-book-form">
+        <button class="dialog-close" type="button" data-close-dialog aria-label="关闭">×</button>
+        <span class="dialog-kicker">EDIT BOOK</span>
+        <h2>编辑书籍</h2>
+        <input type="hidden" id="edit-book-id" />
+        <label class="key-field"><span>显示书名</span><input id="edit-book-title" type="text" maxlength="180" /></label>
+        <label class="confirm-mode-field"><span>默认打开方式</span><select id="edit-book-mode"><option value="reading">初读地图</option><option value="reviewing">读后回顾</option></select></label>
+        <button class="dialog-primary" type="submit">保存修改 <span>→</span></button>
+        <p class="dialog-feedback" id="edit-book-feedback" role="status"></p>
+      </form>
+    </dialog>
+
+    <dialog class="book-dialog" id="weread-setup-dialog">
+      <form method="dialog" class="book-dialog-shell" id="weread-setup-form">
+        <button class="dialog-close" type="button" data-close-dialog aria-label="关闭">×</button>
+        <span class="dialog-kicker">CONNECT WECHAT READING</span>
+        <h2>先连接微信读书</h2>
+        <p>Reading Compass 依赖微信读书官方 skill。先安装 <code>weread-skills</code>，再从官方页面取得与你账号绑定、以 <code>wrk-</code> 开头的 API Key。</p>
+        <ol class="setup-steps">
+          <li><span>01</span><div><strong>安装官方 skill</strong><p>向 Codex 发送：<code>请安装 gandli/weread-skills</code></p></div></li>
+          <li><span>02</span><div><strong>取得 API Key</strong><p><a href="https://weread.qq.com/r/weread-skills" target="_blank" rel="noreferrer">打开微信读书官方 Skill 页面 ↗</a></p></div></li>
+          <li><span>03</span><div><strong>保存到本机钥匙串</strong><p>粘贴后会先验证，再写入 macOS 钥匙串；不会进入书架数据或导出包。</p></div></li>
+        </ol>
+        <label class="key-field"><span>WEREAD_API_KEY</span><input id="library-weread-key" type="password" placeholder="wrk-xxxxxxxx" autocomplete="off" spellcheck="false" /></label>
+        <button class="dialog-primary" type="submit" id="library-weread-connect">验证并安全保存 <span>→</span></button>
+        <p class="dialog-feedback" id="library-weread-feedback" role="status"></p>
+      </form>
+    </dialog>
+
+    <div class="toast" role="status"></div>
+    <script type="module" src="/library.js"></script>
+  </body>
+</html>

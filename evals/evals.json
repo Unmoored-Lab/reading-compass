@@ -1,0 +1,24 @@
+{
+  "skill_name": "reading-compass",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我刚收到 reading-compass.skill，帮我安装好并告诉我下一步怎么连接微信读书。",
+      "expected_output": "检查 weread-skills、Node 和 Codex，安装本地服务，运行诊断，并通过网页引导 API Key 写入钥匙串。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Reading Compass 的书架打不开，帮我查一下，但不要动我的历史问答。",
+      "expected_output": "运行只读诊断，检查 LaunchAgent、端口和日志；修复时保留 data/store.json。",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "我没有微信读书 skill，也不知道 API Key 去哪里拿，但想用这个 AI 伴读网页。",
+      "expected_output": "给出官方 skill 安装命令、官方 API Key 页面和安全配置顺序，不要求用户在聊天中粘贴 Key。",
+      "files": []
+    }
+  ]
+}
+

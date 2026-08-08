@@ -1,0 +1,88 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["answer", "profile", "mapUpdate", "synthesis", "evidenceNote", "note"],
+  "properties": {
+    "answer": { "type": "string" },
+    "evidenceNote": { "type": "string" },
+    "note": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "takeaway", "unresolved", "concepts"],
+      "properties": {
+        "title": { "type": "string" },
+        "takeaway": { "type": "string" },
+        "unresolved": { "type": "string" },
+        "concepts": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary", "coreQuestions", "positions", "tensions"],
+      "properties": {
+        "summary": { "type": "string" },
+        "coreQuestions": { "type": "array", "items": { "type": "string" } },
+        "positions": { "type": "array", "items": { "type": "string" } },
+        "tensions": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "synthesis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary", "recommendations", "connections", "openQuestions", "readingPlan"],
+      "properties": {
+        "summary": { "type": "string" },
+        "recommendations": { "type": "array", "items": { "type": "string" } },
+        "connections": { "type": "array", "items": { "type": "string" } },
+        "openQuestions": { "type": "array", "items": { "type": "string" } },
+        "readingPlan": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["recommendationScore", "scoreReason", "order", "closeReading"],
+          "properties": {
+            "recommendationScore": { "type": "number", "minimum": 0, "maximum": 100 },
+            "scoreReason": { "type": "string" },
+            "order": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["label", "chapters", "reason"],
+                "properties": {
+                  "label": { "type": "string" },
+                  "chapters": { "type": "string" },
+                  "reason": { "type": "string" }
+                }
+              }
+            },
+            "closeReading": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["chapters", "title", "reason"],
+                "properties": {
+                  "chapters": { "type": "string" },
+                  "title": { "type": "string" },
+                  "reason": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "mapUpdate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["focus", "readingQuestions", "routeNote"],
+      "properties": {
+        "focus": { "type": "array", "items": { "type": "string" } },
+        "readingQuestions": { "type": "array", "items": { "type": "string" } },
+        "routeNote": { "type": "string" }
+      }
+    }
+  }
+}

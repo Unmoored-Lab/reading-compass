@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4efe5" />
+    <title>读前地图 · Reading Compass</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="paper-grain"></div>
+    <header class="topbar">
+      <a class="brand" href="/library.html">
+        <span class="brand-mark">读</span>
+        <span>
+          <strong>读前地图</strong>
+          <small>Reading Compass</small>
+        </span>
+      </a>
+      <nav aria-label="阶段导航">
+        <button class="nav-item active" data-jump="stage-map"><span>01</span> 全书总结</button>
+        <span class="nav-line"></span>
+        <button class="nav-item" data-jump="stage-dialogue"><span>02</span> 向书提问</button>
+      </nav>
+      <div class="save-state"><i></i><span>已保存到本机</span></div>
+    </header>
+
+    <main>
+      <section class="detail-breadcrumb" aria-label="当前位置">
+        <a href="/library.html">← 返回书架</a>
+        <span>当前书籍</span>
+      </section>
+
+      <section class="book-strip" aria-label="当前书籍">
+        <div class="mini-cover" id="mini-cover">
+          <span id="cover-kicker">自由</span>
+          <b id="cover-title">被讨厌<br />的勇气</b>
+          <small id="cover-author">岸见一郎 · 古贺史健</small>
+        </div>
+        <div class="book-meta">
+          <span class="status-pill" id="book-status-pill">正在阅读</span>
+          <h2 id="book-title">被讨厌的勇气</h2>
+          <p id="book-author">岸见一郎、古贺史健</p>
+          <div class="book-vitals" id="book-vitals" aria-label="书籍基本信息">
+            <div><small>微信读书推荐值</small><strong id="book-recommend-value">待同步</strong><span id="book-recommend-count">平台读者评价</span></div>
+            <div><small>总字数</small><strong id="book-word-count">待同步</strong><span>微信读书版本</span></div>
+            <div><small>预计阅读</small><strong id="book-estimated-time">待同步</strong><span id="book-estimated-note">按 400 字/分钟估算</span></div>
+          </div>
+          <div class="reading-view-switch" id="reading-view-switch" hidden aria-label="选择阅读视图"></div>
+        </div>
+        <div class="source-card">
+          <span>微信读书数据</span>
+          <button class="source-action" id="weread-action" type="button">
+            <strong id="source-status">尝试读取微信读书</strong>
+            <i>→</i>
+          </button>
+          <p id="source-note">当前使用 AI 预备地图草案，不冒充平台返回数据。</p>
+          <div class="weread-rating" id="weread-rating" hidden>
+            <div><span>微信读书推荐值</span><strong id="weread-rating-value">—</strong></div>
+            <div class="weread-rating-track"><i id="weread-rating-fill"></i></div>
+            <small id="weread-rating-detail"></small>
+          </div>
+          <div class="source-meta" id="source-meta"></div>
+        </div>
+      </section>
+
+      <section class="stage dialogue-stage" id="stage-dialogue">
+        <div class="stage-heading">
+          <div>
+            <span class="stage-number">02</span>
+            <p>THINK WITH THE BOOK</p>
+          </div>
+          <div>
+            <h2>把疑问留在这本书里</h2>
+            <p>每本书拥有独立的对话上下文。AI 会结合微信读书证据与你此前说过的话回答，并把逐渐清晰的问题回写到预备地图。</p>
+          </div>
+        </div>
+
+        <div class="dialogue-grid">
+          <article class="chat-card">
+            <header class="chat-header">
+              <div>
+                <span class="section-label">AI 伴读 · <span id="chat-book-title">当前书籍</span></span>
+                <h3>不是问答框，是一段会积累的讨论</h3>
+              </div>
+              <span class="agent-state" id="agent-state"><i></i> 本机 Agent 已就绪</span>
+            </header>
+            <div class="agent-progress" id="agent-progress" hidden>
+              <div class="agent-progress-top"><span><i></i><strong id="agent-progress-stage">正在准备</strong></span><div><time id="agent-progress-time">已等待 0 秒</time><button type="button" id="agent-stop">停止回答</button></div></div>
+              <div class="agent-progress-track"><i id="agent-progress-fill"></i></div>
+              <p id="agent-progress-detail">正在整理你的问题与这本书此前的对话。</p>
+              <ol id="agent-progress-steps">
+                <li class="active">整理问题与上下文</li><li>核对书内证据</li><li>组织回答</li><li>更新阅读地图</li>
+              </ol>
+            </div>
+            <div class="chat-workspace">
+              <nav class="question-navigator" aria-label="历史问题导航">
+                <div class="question-nav-heading">
+                  <span>问题导航</span>
+                  <small id="question-nav-count">0 个问题</small>
+                </div>
+                <div class="question-nav-list" id="question-nav-list"></div>
+              </nav>
+              <div class="question-hover-card" id="question-hover-card" hidden>
+                <small id="question-hover-meta"></small>
+                <strong id="question-hover-title"></strong>
+                <p id="question-hover-preview"></p>
+                <span>点击回到这段对话</span>
+              </div>
+              <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+            </div>
+            <div class="prompt-chips" id="prompt-chips"></div>
+            <form class="chat-composer" id="chat-form">
+              <div class="composer-edit-state" id="composer-edit-state" hidden><span>正在编辑一个历史问题；发送后将替换原来的问答。</span><button type="button" id="cancel-message-edit">取消编辑</button></div>
+              <textarea id="chat-input" rows="3" maxlength="4000" placeholder="问书，也可以讲一个自己的具体处境……"></textarea>
+              <div>
+                <small>回答以微信读书目录、划线、想法和本书对话为主要证据</small>
+                <button type="submit" id="chat-send">发送 <span>↑</span></button>
+              </div>
+            </form>
+            <p class="chat-feedback" id="chat-feedback" role="status"></p>
+          </article>
+
+          <aside class="reader-profile">
+            <span class="section-label">AI 正在理解你</span>
+            <h3>这次阅读真正卡在哪里</h3>
+            <p id="profile-summary">开始讨论后，这里会逐步整理你的核心疑问、倾向与尚未解决的矛盾。</p>
+            <div class="profile-group">
+              <small>核心疑问</small>
+              <div class="profile-tags" id="profile-questions"></div>
+            </div>
+            <div class="profile-group">
+              <small>你的当前立场</small>
+              <div class="profile-tags muted" id="profile-positions"></div>
+            </div>
+            <div class="memory-count" id="memory-count">尚未形成对话记忆</div>
+          </aside>
+        </div>
+
+        <section class="discussion-archive" id="discussion-archive">
+          <header>
+            <div>
+              <span class="section-label">讨论沉淀</span>
+              <h3>让 AI 再读一遍你们的讨论</h3>
+              <p>这里不是问答备份，而是跨多轮提炼出的理解、建议、关联与未决判断。</p>
+            </div>
+            <div class="synthesis-status" id="synthesis-status">等待第一轮讨论</div>
+          </header>
+          <div class="synthesis-overview" id="synthesis-overview"></div>
+          <div class="synthesis-grid">
+            <article class="synthesis-module synthesis-advice">
+              <span>建议</span>
+              <h4>下一步可以怎样推进</h4>
+              <ul id="synthesis-recommendations"></ul>
+            </article>
+            <article class="synthesis-module synthesis-links">
+              <span>关联</span>
+              <h4>这些问题正在连向哪里</h4>
+              <ul id="synthesis-connections"></ul>
+            </article>
+            <article class="synthesis-module synthesis-open">
+              <span>未决</span>
+              <h4>仍值得保留的张力</h4>
+              <ul id="synthesis-open-questions"></ul>
+            </article>
+          </div>
+          <section class="personal-reading-plan" id="personal-reading-plan">
+            <header>
+              <div>
+                <span>个性化阅读决策</span>
+                <h4>从讨论出发，重新安排这本书</h4>
+              </div>
+              <p>不是通用书单建议，而是根据你的问题、判断与尚未解决之处生成。</p>
+            </header>
+            <div class="reading-plan-grid">
+              <article class="personal-score-card">
+                <div class="score-ring" id="personal-score-ring" style="--score: 0">
+                  <div><strong id="personal-score-value">—</strong><small>个人推荐指数</small></div>
+                </div>
+                <h5 id="personal-score-heading">讨论后生成</h5>
+                <p id="personal-score-reason">开始讨论后，AI 会判断这本书是否适合你现在读，以及它能回答多少当前问题。</p>
+                <small>此分数反映“你 × 这本书 × 此刻”的匹配度，不代表书籍质量。</small>
+              </article>
+              <article class="reading-order-card">
+                <span>阅读顺序</span>
+                <h5>先读什么，再读什么</h5>
+                <div class="reading-order-list" id="reading-order-list"></div>
+              </article>
+              <article class="close-reading-card">
+                <span>细读建议</span>
+                <h5>这些章节值得放慢</h5>
+                <div class="close-reading-list" id="close-reading-list"></div>
+              </article>
+            </div>
+          </section>
+          <details class="discussion-index">
+            <summary>
+              <span><b>讨论索引</b><small id="archive-count">尚无讨论</small></span>
+              <i>展开原始议题线索 ＋</i>
+            </summary>
+            <div class="discussion-index-tools">
+              <p>原始问题只在这里作为定位线索；点击即可回到上方对应对话。</p>
+              <label class="archive-search">
+                <span>搜索问题</span>
+                <input id="archive-search" type="search" placeholder="问题或概念……" />
+              </label>
+            </div>
+            <div class="archive-list" id="archive-list"></div>
+          </details>
+        </section>
+      </section>
+
+      <section class="stage map-stage" id="stage-map">
+        <div class="stage-heading">
+          <div>
+            <span class="stage-number">01</span>
+            <p id="map-stage-label">UNDERSTAND THE WHOLE BOOK</p>
+          </div>
+          <div>
+            <h2 id="map-heading">先把整本书讲清楚</h2>
+            <p id="map-description">从内容速览开始，依次展开概念、观点、结构与判断边界。无需填写，也无需逐个点开。</p>
+          </div>
+        </div>
+
+        <div class="preview-content" id="preview-content" hidden>
+          <article class="preview-hero-card">
+            <div>
+              <span class="section-label">无剧透导览</span>
+              <h3>这是什么样的一本书</h3>
+              <div class="preview-prose" id="preview-brief"></div>
+            </div>
+            <aside class="spoiler-boundary">
+              <small>剧透边界</small>
+              <p id="preview-spoiler-boundary"></p>
+            </aside>
+          </article>
+
+          <div class="preview-decision-grid">
+            <article class="preview-verdict-card">
+              <span class="section-label">阅读判断</span>
+              <h3>它值得你现在读吗？</h3>
+              <div class="preview-verdict-prose" id="preview-verdict"></div>
+            </article>
+            <article class="preview-fit-card">
+              <div>
+                <small>更可能适合你，如果</small>
+                <ul id="preview-for-readers"></ul>
+              </div>
+              <div>
+                <small>可能不合适，如果</small>
+                <ul id="preview-not-for-readers"></ul>
+              </div>
+            </article>
+          </div>
+
+          <section class="preview-structure-section">
+            <div class="section-title-row">
+              <div>
+                <span class="section-label">结构性梳理</span>
+                <h3 id="preview-structure-heading">读之前，先看清它怎样展开</h3>
+              </div>
+              <p>只交代议题与章节功能，不揭示结论和转折。</p>
+            </div>
+            <div class="preview-structure-list" id="preview-structure-list"></div>
+          </section>
+
+          <section class="preview-terms-card">
+            <div class="section-title-row">
+              <div>
+              <span class="section-label">读前概念</span>
+                <h3>先建立一套进入这本书的词汇表</h3>
+              </div>
+              <p id="preview-concept-intro">这里只解释阅读所需的最低含义，不提前代替作者完成论证。</p>
+            </div>
+            <div class="preview-term-grid" id="preview-term-list"></div>
+          </section>
+
+          <div class="map-footer preview-footer">
+            <div>
+              <span>无剧透说明</span>
+              <p id="preview-evidence-note"></p>
+            </div>
+          </div>
+        </div>
+
+        <div id="review-content">
+        <article class="summary-overview">
+          <header>
+            <div>
+              <span class="section-label">内容速览</span>
+              <h3>这本书讲了什么</h3>
+            </div>
+            <span class="ai-badge">AI 总结 · 书内证据优先</span>
+          </header>
+          <p class="book-brief" id="book-brief"></p>
+          <div class="summary-prose" id="book-overview"></div>
+          <div class="summary-thesis">
+            <small>全书论点</small>
+            <p id="book-thesis"></p>
+          </div>
+        </article>
+
+        <div class="map-intro">
+          <div>
+            <span class="section-label">一句话总结</span>
+            <blockquote id="book-promise"></blockquote>
+          </div>
+          <div class="central-question">
+            <span>作者真正追问的核心问题</span>
+            <strong id="central-question"></strong>
+          </div>
+        </div>
+
+        <section class="concept-section">
+          <div class="section-title-row">
+            <div>
+              <span class="section-label">核心概念地图</span>
+              <h3>理解这本书，需要先抓住这些概念</h3>
+            </div>
+            <p>所有概念直接展开，不需要点选。</p>
+          </div>
+          <div class="concept-list" id="concept-list"></div>
+        </section>
+
+        <div class="structure-section">
+          <div class="section-title-row">
+            <div>
+              <span class="section-label">详细内容</span>
+              <h3 id="structure-heading">五个夜晚，不是五篇独立的文章</h3>
+            </div>
+            <p id="structure-hint">沿着作者的推进顺序，重建整本书。</p>
+          </div>
+          <div class="structure-list" id="structure-list"></div>
+        </div>
+
+        <div class="insights-layout">
+          <article class="key-insights-card">
+            <span class="section-label">核心观点</span>
+            <h3>最值得带走的判断</h3>
+            <div id="key-insights-list"></div>
+          </article>
+          <aside class="route-card">
+            <span class="section-label">理解路径</span>
+            <h3>这些观点如何连起来</h3>
+            <div id="route-list"></div>
+          </aside>
+        </div>
+
+        <div class="reading-lenses">
+          <article>
+            <span class="section-label">批判性阅读</span>
+            <h3>书说得有力，也说得太轻的地方</h3>
+            <div id="watchout-list"></div>
+          </article>
+          <article class="checkpoint-card">
+            <span class="section-label">总结后的结论</span>
+            <h3 id="checkpoint-heading">读完这份总结，你应该已经能回答</h3>
+            <ol id="checkpoint-list"></ol>
+          </article>
+        </div>
+
+        <article class="dialogue-map-card" id="dialogue-map-card">
+          <div>
+            <span class="section-label" id="personal-map-label">讨论补充 · 可选</span>
+            <h3 id="personal-map-heading">当前总结已经可以直接阅读</h3>
+          </div>
+          <div class="map-personal-summary">
+            <p id="map-route-note">如果你继续向 AI 提问，这里会补充与你最相关的主题。</p>
+            <div class="map-focus-list" id="map-focus-list"></div>
+          </div>
+          <div>
+            <small>讨论后浮现的问题</small>
+            <ol id="map-dialogue-questions"></ol>
+          </div>
+        </article>
+
+        <div class="map-footer">
+          <div>
+            <span>证据说明</span>
+            <p id="summary-evidence-note">总结优先依据书籍结构与微信读书可验证内容，并明确保留证据边界。</p>
+          </div>
+        </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>读前地图 · AI 伴读 0.2</span>
+      <span>书籍总结、对话上下文与讨论档案都保存在这台电脑上</span>
+    </footer>
+    <dialog class="auth-dialog" id="weread-dialog">
+      <form method="dialog" class="dialog-shell" id="weread-form">
+        <button class="dialog-close" type="button" aria-label="关闭授权窗口">×</button>
+        <span class="dialog-kicker">CONNECT WECHAT READING</span>
+        <h2>连接微信读书</h2>
+        <p>当前微信读书 skill 使用 API Key 授权。验证成功后，凭证只会写入这台 Mac 的系统钥匙串，不会进入书架数据或浏览器存储。</p>
+        <label class="key-field">
+          <span>WEREAD_API_KEY</span>
+          <input id="weread-key" type="password" placeholder="wrk-xxxxxxxx" autocomplete="off" spellcheck="false" />
+        </label>
+        <p class="key-hint">粘贴一个以 <code>wrk-</code> 开头、与你的微信读书账号绑定的 API Key。</p>
+        <button class="dialog-primary" type="submit">保存、验证并读取这本书 <span>→</span></button>
+        <p class="dialog-feedback" role="status"></p>
+      </form>
+    </dialog>
+    <div class="toast" role="status"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

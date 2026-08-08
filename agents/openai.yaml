@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reading Compass"
+  short_description: "微信读书本地 AI 伴读书架、阅读地图、读后回顾与持续对话"
+  default_prompt: "使用 $reading-compass 安装或维护 Reading Compass，并引导我安全连接微信读书。"
